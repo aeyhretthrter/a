@@ -4,64 +4,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080b16">
-  <title>GameRank — Jogos mais populares</title>
+  <meta name="description" content="Conheça três dos jogos mais populares do mundo e veja os indicadores públicos mais recentes de jogadores.">
+  <title>GameRank — Top 3 jogos populares</title>
   <style>
-    :root{color-scheme:dark;--bg:#080b16;--panel:#11182a;--muted:#9ba8c4;--text:#f5f7ff;--accent:#8b5cf6;--cyan:#22d3ee}
-    *{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 15% 0%,#27205a 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#12384b 0,transparent 30%),var(--bg);color:var(--text);min-height:100vh}
-    header{max-width:1100px;margin:auto;padding:28px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-    .logo{font-weight:900;letter-spacing:1px;font-size:1.25rem}.logo span{color:var(--cyan)}nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:.95rem}nav a:hover{color:white}
-    main{max-width:1100px;margin:auto;padding:54px 22px 70px}.tag{display:inline-block;border:1px solid #51418b;background:#211943;color:#c4b5fd;border-radius:99px;padding:8px 13px;font-size:.8rem;font-weight:700;letter-spacing:.5px}
-    h1{font-size:clamp(2.5rem,7vw,4.8rem);line-height:1.02;max-width:780px;margin:22px 0 18px;letter-spacing:-2px}h1 em{font-style:normal;color:var(--cyan)}.intro{max-width:650px;color:var(--muted);font-size:1.08rem;line-height:1.7}
-    .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:58px 0 20px}.section-head h2{font-size:1.55rem;margin:0}.section-head p{margin:0;color:var(--muted);font-size:.9rem}
-    .games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:linear-gradient(160deg,#17213a,#101626);border:1px solid #26334e;border-radius:20px;padding:24px;min-height:280px;display:flex;flex-direction:column;transition:.2s}.card:hover{transform:translateY(-5px);border-color:#7661d8;box-shadow:0 18px 45px #0005}
-    .icon{height:74px;width:74px;border-radius:18px;display:grid;place-items:center;font-size:2.5rem;background:#252044;margin-bottom:20px}.card:nth-child(2) .icon{background:#173a36}.card:nth-child(3) .icon{background:#3c2a1c}
-    .card small{color:#a5b4fc;font-weight:800;letter-spacing:1px;text-transform:uppercase}.card h3{font-size:1.55rem;margin:8px 0}.card p{color:var(--muted);line-height:1.6;margin:0 0 20px}.card a{margin-top:auto;color:var(--cyan);text-decoration:none;font-weight:700}.card a:hover{text-decoration:underline}
-    .note{margin-top:26px;padding:18px 20px;border:1px solid #28354d;background:#0e1524;border-radius:14px;color:var(--muted);font-size:.9rem;line-height:1.6}.note strong{color:#e5e7eb}
-    footer{border-top:1px solid #202b40;color:#8491aa;text-align:center;padding:24px;font-size:.85rem}footer a{color:#a5b4fc}
-    @media(max-width:760px){.games{grid-template-columns:1fr}.card{min-height:230px}.section-head{align-items:start;flex-direction:column}nav a{margin-left:10px}main{padding-top:35px}}
+    :root{color-scheme:dark;--bg:#080b16;--panel:#111a2d;--muted:#a6b1c9;--text:#f5f7ff;--purple:#9b7bff;--cyan:#43e1ee;--line:#293650}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#29205c 0,transparent 38%),radial-gradient(ellipse at 95% 25%,#103b4a 0,transparent 32%),var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text)}
+    a{color:inherit}header{max-width:1120px;margin:auto;padding:26px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-weight:950;letter-spacing:1.5px;font-size:1.25rem}.logo span{color:var(--cyan)}nav{display:flex;gap:22px}nav a{color:var(--muted);text-decoration:none;font-size:.94rem}nav a:hover{color:white}
+    main{max-width:1120px;margin:auto;padding:55px 22px 76px}.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #59499a;border-radius:99px;background:#211943;color:#d5caff;font-size:.78rem;font-weight:800;letter-spacing:.7px}
+    h1{max-width:850px;margin:22px 0 16px;font-size:clamp(2.6rem,7vw,5.3rem);line-height:.99;letter-spacing:-3px}h1 span{color:var(--cyan)}.intro{max-width:690px;color:var(--muted);font-size:1.08rem;line-height:1.75}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:58px 0 20px}.section-head h2{margin:0;font-size:1.65rem}.section-head p{margin:0;color:var(--muted);font-size:.9rem}
+    .games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:365px;padding:25px;background:linear-gradient(155deg,#19243d,#101727 78%);border:1px solid var(--line);border-radius:22px;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-5px);border-color:#7968d8}.rank{position:absolute;top:20px;right:20px;color:#d7d1ff;font-size:.82rem;font-weight:900;letter-spacing:1px}.game-icon{display:grid;place-items:center;width:78px;height:78px;margin-bottom:22px;border-radius:20px;background:#30265a;font-size:2.65rem}.card:nth-child(2) .game-icon{background:#17443b}.card:nth-child(3) .game-icon{background:#3d2d20}.category{color:#b9aaff;font-size:.75rem;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}.card h3{font-size:1.7rem;margin:8px 0 10px}.card p{color:var(--muted);line-height:1.65;margin:0 0 20px}.stat{margin-top:auto;padding:15px 0;border-top:1px solid var(--line)}.stat strong{display:block;color:var(--cyan);font-size:1.45rem}.stat span{display:block;margin-top:4px;color:#aeb9d0;font-size:.82rem;line-height:1.5}.card a{display:inline-block;margin-top:17px;color:#d3c7ff;text-decoration:none;font-weight:800}.card a:hover{text-decoration:underline}
+    .explain{margin-top:25px;padding:20px 22px;background:#0e1626;border:1px solid var(--line);border-radius:16px;color:var(--muted);font-size:.92rem;line-height:1.7}.explain strong{color:#f1f4ff}.sources{margin-top:18px}.sources a{color:#c4b5fd;text-decoration:none}.sources a:hover{text-decoration:underline}.updated{margin-top:12px;color:#7f8da8;font-size:.8rem}
+    footer{border-top:1px solid #202b40;padding:25px 18px;text-align:center;color:#8290aa;font-size:.85rem}
+    @media(max-width:800px){.games{grid-template-columns:1fr}.card{min-height:320px}.section-head{align-items:start;flex-direction:column}main{padding-top:35px}h1{letter-spacing:-1.8px}}@media(max-width:430px){header{align-items:flex-start;flex-direction:column}nav{gap:18px}}
   </style>
 </head>
 <body>
   <header>
     <div class="logo">GAME<span>RANK</span></div>
-    <nav><a href="#jogos">Jogos</a><a href="#sobre">Sobre</a></nav>
+    <nav aria-label="Navegação principal"><a href="#ranking">Ranking</a><a href="#criterios">Como funciona</a></nav>
   </header>
   <main>
-    <span class="tag">MUNDO DOS GAMES • 2026</span>
-    <h1>Os jogos que estão <em>dominando</em> o mundo.</h1>
-    <p class="intro">Conheça três dos grandes nomes dos games. Explore experiências criativas, construa seus mundos e entre em partidas cheias de ação.</p>
-    <section id="jogos">
-      <div class="section-head">
-        <h2>3 jogos super populares</h2>
-        <p>Seleção de destaques globais</p>
-      </div>
+    <span class="tag">🎮 ESPECIAL • DEZEMBRO 2026</span>
+    <h1>Os 3 jogos que estão <span>dominando</span> o mundo.</h1>
+    <p class="intro">Uma seleção de gigantes dos games, com indicadores públicos recentes para mostrar o tamanho de cada comunidade. Os números usam métricas diferentes, então não representam uma disputa perfeitamente igual.</p>
+    <section id="ranking">
+      <div class="section-head"><h2>Top 3 jogos populares</h2><p>Seleção global • dados públicos</p></div>
       <div class="games">
         <article class="card">
-          <div class="icon" aria-hidden="true">🧱</div>
-          <small>Criação e aventura</small>
-          <h3>Minecraft</h3>
-          <p>Explore mundos enormes, construa o que imaginar e sobreviva em aventuras solo ou com amigos.</p>
-          <a href="https://www.minecraft.net/" target="_blank" rel="noopener noreferrer">Conhecer Minecraft ↗</a>
+          <div class="rank">DESTAQUE 01</div><div class="game-icon" aria-hidden="true">🎮</div>
+          <div class="category">Plataforma de experiências</div><h3>Roblox</h3>
+          <p>Uma plataforma com milhões de experiências criadas pela comunidade, de aventuras a simuladores.</p>
+          <div class="stat"><strong>138 milhões</strong><span>usuários ativos por dia, em média, no 3º trimestre de 2026.</span></div>
+          <a href="https://www.roblox.com/" target="_blank" rel="noopener noreferrer">Visitar site oficial ↗</a>
         </article>
         <article class="card">
-          <div class="icon" aria-hidden="true">🎮</div>
-          <small>Plataforma social</small>
-          <h3>Roblox</h3>
-          <p>Descubra milhões de experiências criadas pela comunidade, de simuladores a jogos de aventura.</p>
-          <a href="https://www.roblox.com/" target="_blank" rel="noopener noreferrer">Conhecer Roblox ↗</a>
+          <div class="rank">DESTAQUE 02</div><div class="game-icon" aria-hidden="true">🪂</div>
+          <div class="category">Ação e competição</div><h3>Fortnite</h3>
+          <p>Partidas competitivas, eventos especiais e diversos modos feitos pela Epic e pela comunidade.</p>
+          <div class="stat"><strong>1º no PC</strong><span>ficou em primeiro lugar em usuários ativos mensais no PC e em segundo nos consoles em novembro de 2026.</span></div>
+          <a href="https://www.fortnite.com/" target="_blank" rel="noopener noreferrer">Visitar site oficial ↗</a>
         </article>
         <article class="card">
-          <div class="icon" aria-hidden="true">🚌</div>
-          <small>Ação e competição</small>
-          <h3>Fortnite</h3>
-          <p>Participe de modos variados, partidas competitivas e experiências criadas pela comunidade.</p>
-          <a href="https://www.fortnite.com/" target="_blank" rel="noopener noreferrer">Conhecer Fortnite ↗</a>
+          <div class="rank">DESTAQUE 03</div><div class="game-icon" aria-hidden="true">🧱</div>
+          <div class="category">Construção e aventura</div><h3>Minecraft</h3>
+          <p>Explore mundos, construa suas ideias e jogue sozinho ou com outras pessoas.</p>
+          <div class="stat"><strong>155 milhões</strong><span>de jogadores ativos por mês, no último número oficial amplamente divulgado pela Microsoft.</span></div>
+          <a href="https://www.minecraft.net/" target="_blank" rel="noopener noreferrer">Visitar site oficial ↗</a>
         </article>
       </div>
     </section>
-    <section id="sobre" class="note">
-      <strong>Como funciona esta lista?</strong><br>
-      Estes são três jogos de enorme popularidade mundial, não um ranking exato em tempo real. As posições mudam conforme a plataforma e a métrica (jogadores ativos, horas jogadas ou acessos). Referência de contexto: <a href="https://newzoo.com/articles/november-2026-pc-console-rankings" target="_blank" rel="noopener noreferrer">Newzoo — rankings de novembro de 2026</a>.
+    <section id="criterios" class="explain">
+      <strong>Importante sobre o ranking</strong><br>
+      Não existe um contador público único que compare todos os jogos do planeta em tempo real. Roblox divulga usuários ativos diários; Fortnite aparece em rankings de usuários ativos mensais por plataforma; e Minecraft tem uma referência mensal divulgada anteriormente. Por isso, esta página é uma seleção de três gigantes, não uma classificação matemática exata entre eles.
+      <div class="sources"><strong>Fontes:</strong> <a href="https://newzoo.com/articles/november-2026-pc-console-rankings" target="_blank" rel="noopener noreferrer">Newzoo — rankings de novembro de 2026</a> · <a href="https://www.twinstrata.com/most-played-games-right-now/" target="_blank" rel="noopener noreferrer">Twinstrata — dados de jogadores em dezembro de 2026</a>.</div>
+      <div class="updated">Página atualizada em 25/12/2026. Os dados podem mudar com novos relatórios.</div>
     </section>
   </main>
   <footer>GameRank • Feito para quem curte games</footer>
